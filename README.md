@@ -1,120 +1,135 @@
-# Floating Action Button Expandable
+# collapsible-card
 
-[![](https://jitpack.io/v/imtuann/FloatingActionButtonExpandable.svg)](https://jitpack.io/#imtuann/FloatingActionButtonExpandable)
+[![JitPack](https://jitpack.io/v/tuannguyen50/collapsible-card.svg)](https://jitpack.io/#tuannguyen50/collapsible-card)
 
-An android library that brings the float action button expandable. You can include optional contents and use everywhere.
+An android library that brings the collapsible card.
 
 Note: The Extended FAB is one of #MaterialDesign’s 🔥🔥🔥 components. You can get the code for implementing it on [Android](https://twitter.com/Android) in the 1.1.0-alpha04 release, out now! http://bit.ly/ex_fab
 
 ## Preview
 
-![FloatingActionButtonExpandable][FloatingActionButtonExpandable]
+<img width="320" height="694" alt="collapsible-card-sample-preview" src="https://github.com/user-attachments/assets/cb22ce20-8b46-4252-8d10-fee927a4ea53" />
 
-## Usage
+## Compatibility
 
-### Code
-
-```kotlin
-val fab = findViewById<FloatActionButtonExpandable>(R.id.fab)
-recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-        if (dy > 0) {
-            fab.collapse()
-        } else {
-            fab.expand()
-        }
-    }
-})
-// toggle expand, collapse
-fab.toggle()
-// expand
-fab.expand()
-// collapse
-fab.collapse()
-
-fab.setExpanded(true)
-fab.setDuration(100L)
-fab.setContent("Start Chat")
-// drawable, resId, bitmap
-fab.setIconActionButton(R.drawable.ic_message_white_24dp)
-fab.setTextColor(ContextCompat.getColor(this, android.R.color.white))
-fab.setBackgroundButtonColor(ContextCompat.getColor(this, R.color.bg_float_action))
-// padding between the icon and text
-fab.setPaddingTextIcon(resources.getDimensionPixelSize(R.dimen.padding_text_icon))
-// padding inside the button
-fab.setPaddingInsideButton(resources.getDimensionPixelSize(R.dimen.padding_fab))
-// pixel
-fab.setTextSize(resources.getDimensionPixelSize(R.dimen.text_size_fab).toFloat())
-// or
-fab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-// text style
-fab.setTypeface(Typeface.BOLD)
-// font
-val typeface = Typeface.createFromAsset(assets, "fonts/RobotoSlab-Regular.ttf")
-fab.setTypeface(typeface)
-```
-
-### Layout xml
-
-add `xmlns:app="http://schemas.android.com/apk/res-auto"`
-
-```xml
-<com.tuann.floatingactionbuttonexpandable.FloatingActionButtonExpandable
-    android:id="@+id/fab"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    app:fab_content="@string/label_start_chat"
-    app:fab_padding_text_icon="@dimen/padding_text_icon"
-    app:fab_text_color="@android:color/white"
-    app:fab_bg_color="@color/bg_float_action"
-    app:fab_icon="@drawable/ic_message_white_24dp"
-    app:fab_duration="100"
-    app:fab_text_size="@dimen/text_size_action_button"
-    app:fab_typeface="fonts/RobotoSlab-Regular.ttf"
-    app:fab_padding="@dimen/padding_fab"
-    app:fab_expanded="true"/>
-```
-
-## Attributes
-
-|attribute name|description|
-|----------|----------|
-|fab_content|The content of the button|
-|fab_padding_text_icon|The padding between the text and icon|
-|fab_text_color|The color of the text|
-|fab_bg_color|The background color of the button|
-|fab_icon|The icon of the button|
-|fab_duration|The length of the expand or collapse animation|
-|fab_text_size|The text size of the button|
-|fab_typeface|The font path in assets folder|
-|fab_padding|The padding inside the button|
-|fab_expanded|The button is expanded if you set true|
+Minimum Android SDK: API level 23
 
 ## Setup
 
-Step 1. Add the JitPack repository in your root build.gradle at the end of repositories:
-```
+**Step 1.** Add the JitPack repository in your root `build.gradle` at the end of repositories:
+
+```groovy
 allprojects {
     repositories {
-        ...
+        // Declare other repositories
         maven { url 'https://jitpack.io' }
     }
 }
 ```
 
-Step 2. Add the dependency
-```
-implementation 'com.github.imtuann:FloatingActionButtonExpandable:1.1.2'
+**Step 2.** Add the dependency:
+
+```groovy
+dependencies {
+    implementation "com.github.imtuann:collapsible-card:1.2.0"
+}
 ```
 
-## Compatibility
+## Usage
 
-Minimum Android SDK: API level 21
+### Layout XML
+
+Add `xmlns:app="http://schemas.android.com/apk/res-auto"` as an attribute on the root (parent)
+view group tag in your Android XML layout file
+
+```xml
+<tuanthanhnguyen.collapsiblecard.CollapsibleCard
+android:id="@+id/collapsible_card"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_margin="@dimen/padding_normal"
+app:layout_constraintRight_toRightOf="parent"
+app:layout_constraintBottom_toBottomOf="parent"
+app:title="@string/collapsible_card_button_start_chat"
+app:padding_text_icon="@dimen/padding_text_icon"
+app:text_color="@android:color/white"
+app:bg_color="@color/bg_collapsible_card"
+app:icon="@drawable/ic_message_white_24dp"
+app:duration="100"
+app:text_size="@dimen/text_size_collapsible_card"
+app:typeface="fonts/RobotoSlab-Regular.ttf"
+app:padding="@dimen/padding_collapsible_card"
+app:expanded="true" />
+```
+
+### Kotlin
+
+```
+val collapsibleCard = findViewById<CollapsibleCard>(R.id.collapsible_card)
+recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+    override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+        if (dy > 0) {
+            collapsibleCard.collapse()
+        } else {
+            collapsibleCard.expand()
+        }
+    }
+})
+// toggle expand, collapse
+collapsibleCard.toggle()
+// expand
+collapsibleCard.expand()
+// collapse
+collapsibleCard.collapse()
+
+collapsibleCard.setExpanded(true)
+collapsibleCard.setDuration(100L)
+collapsibleCard.setTitle("Start Chat")
+// drawable, resId, bitmap
+collapsibleCard.setIconActionButton(R.drawable.ic_message_white_24dp)
+collapsibleCard.setTextColor(ContextCompat.getColor(this, R.color.white))
+collapsibleCard.setBackgroundButtonColor(ContextCompat.getColor(this, R.color.bg_collapsible_card))
+// padding between the icon and text
+collapsibleCard.setPaddingTextIcon(resources.getDimensionPixelSize(R.dimen.padding_collapsible_card_text_icon))
+// padding inside the button
+collapsibleCard.setPaddingInsideButton(resources.getDimensionPixelSize(R.dimen.padding_collapsible_card))
+// pixel
+collapsibleCard.setTextSize(resources.getDimensionPixelSize(R.dimen.text_size_collapsible_card).toFloat())
+// or
+collapsibleCard.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+// text style
+collapsibleCard.setTypeface(Typeface.BOLD)
+// font
+val typeface = Typeface.createFromAsset(assets, "fonts/RobotoSlab-Regular.ttf")
+collapsibleCard.setTypeface(typeface)
+```
+
+## Attributes
+
+| Attribute name    | Type      | Description                                    |
+|-------------------|-----------|------------------------------------------------|
+| title             | string    | The title of the button                        |
+| padding_text_icon | dimension | The padding between the text and icon          |
+| text_color        | color     | The color of the text                          |
+| bg_color          | color     | The background color of the button             |
+| icon              | reference | The icon of the button                         |
+| duration          | integer   | The length of the expand or collapse animation |
+| text_size         | dimension | The text size of the button                    |
+| typeface          | string    | The font path in assets folder                 |
+| padding           | dimension | The padding inside the button                  |
+| expanded          | boolean   | The button is expanded if you set true         |
+
+## Derivative work notice
+
+This project is a derivative work based on the Google organization's [CollapsibleCard.kt][] Kotlin 
+file on GitHub. This CollapsibleCard.kt Kotlin file is released under the Apache License 2.0.
+
+[CollapsibleCard.kt]: https://github.com/google/iosched/blob/main/mobile/src/main/java/com/google/samples/apps/iosched/widget/CollapsibleCard.kt
 
 ## License
 
 ```
-Copyright (C) 2018 Tuan Nguyen
+Copyright (C) 2018 Tuan Thanh Nguyen
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -128,5 +143,3 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
-
-[FloatingActionButtonExpandable]: /art/FloatingActionButtonExpandable.gif

@@ -1,1 +1,1 @@
-include ':app', ':floatingactionbuttonexpandable'
+include ':app', ':collapsible-card'
