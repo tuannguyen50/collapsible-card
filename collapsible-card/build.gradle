@@ -18,6 +18,7 @@
 
 plugins {
     id "com.android.library"
+    id "maven-publish"
 }
 
 android {
@@ -34,6 +35,24 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+        }
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.tuannguyen50'
+                artifactId = 'collapsible-card'
+                version = "$rootProject.versionName"
+            }
         }
     }
 }
