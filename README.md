@@ -24,6 +24,7 @@ Minimum Android SDK: API level 23
 allprojects {
     repositories {
         // Declare other repositories
+
         maven { url 'https://jitpack.io' }
     }
 }
