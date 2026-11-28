@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">FloatingActionButtonExpandable</string>
-    <string name="label_start_chat">Start Chat</string>
+    <string name="app_name">CollapsibleCardSample</string>
+    <string name="collapsible_card_button_start_chat">Start Chat</string>
 </resources>
