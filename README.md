@@ -4,11 +4,13 @@
 
 An android library that brings the collapsible card.
 
-Note: The Extended FAB is one of #MaterialDesign’s 🔥🔥🔥 components. You can get the code for implementing it on [Android](https://twitter.com/Android) in the 1.1.0-alpha04 release, out now! http://bit.ly/ex_fab
+Note: The Extended FAB is a Material Design component that adds a descriptive label to the primary 
+action button and can dynamically collapse into a standard icon FAB upon scrolling. You can find 
+this Extended FAB component at https://github.com/material-components/material-components-android/blob/master/docs/components/ExtendedFloatingActionButton.md
 
 ## Preview
 
-<img width="320" height="694" alt="collapsible-card-sample-preview" src="https://github.com/user-attachments/assets/cb22ce20-8b46-4252-8d10-fee927a4ea53" />
+<img width="310" height="673" alt="collapsible-card-sample-preview" src="https://github.com/user-attachments/assets/cb22ce20-8b46-4252-8d10-fee927a4ea53" />
 
 ## Compatibility
 
@@ -31,7 +33,7 @@ allprojects {
 
 ```groovy
 dependencies {
-    implementation "com.github.imtuann:collapsible-card:1.2.0"
+    implementation "com.github.tuannguyen50:collapsible-card:1.2.0"
 }
 ```
 
