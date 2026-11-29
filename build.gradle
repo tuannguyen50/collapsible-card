@@ -45,14 +45,14 @@ ext {
     compileSdkVersion = 37
     minSdkVersion = 23
     targetSdkVersion = 37
-    versionCode = 5
-    versionName = "1.2.0"
+    versionCode = 6
+    versionName = "1.2.1"
 
     libraryCompileSdkVersion = 37
     libraryMinSdkVersion = 23
     libraryTargetSdkVersion = 37
-    libraryVersionCode = 5
-    libraryVersionName = "1.2.0"
+    libraryVersionCode = 6
+    libraryVersionName = "1.2.1"
 
     appCompatVersion = "1.8.0"
     recyclerViewVersion = "1.4.0"

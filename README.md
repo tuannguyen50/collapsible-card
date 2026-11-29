@@ -1,6 +1,6 @@
 # collapsible-card
 
-[![JitPack](https://jitpack.io/v/tuannguyen50/collapsible-card.svg)](https://jitpack.io/#tuannguyen50/collapsible-card)
+[![](https://jitpack.io/v/tuannguyen50/collapsible-card.svg)](https://jitpack.io/#tuannguyen50/collapsible-card)
 
 An android library that brings the collapsible card.
 
@@ -34,7 +34,7 @@ allprojects {
 
 ```groovy
 dependencies {
-    implementation "com.github.tuannguyen50:collapsible-card:1.2.0"
+    implementation "com.github.tuannguyen50:collapsible-card:1.2.1"
 }
 ```
 
